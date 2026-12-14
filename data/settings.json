@@ -14,7 +14,7 @@
     "note": "위탁수수료 0% 이벤트 + 유관기관 제비용 0.00364%. 국내 ETF 는 증권거래세 0%."
   },
   "safety": {
-    "max_capital_krw": 1000000,
+    "max_capital_krw": 50000000,
     "simulated_cash_krw": 0,
     "max_orders_per_run": 10,
     "min_order_krw": 10000,
@@ -35,64 +35,64 @@
   "baseline_holdings": {},
   "symbols": [
     {
-      "symbol": "278530",
-      "name": "KODEX 200TR",
-      "market": "KOSPI",
-      "tick": "etf",
-      "auto": true,
-      "enabled": true,
-      "max_step": 5,
-      "sizing": "amount",
-      "first_amount_krw": 100000,
-      "step_factor": 1.0,
-      "drop_pct": 3.5,
-      "target_pct": 4.5,
-      "base_mode": "prev",
-      "first_entry": {
-        "mode": "manual",
-        "price": null
-      },
-      "note": "국내 대표지수(코스피200) TR ETF — 분배금 재투자"
-    },
-    {
-      "symbol": "161510",
-      "name": "PLUS 고배당주",
-      "market": "KOSPI",
-      "tick": "etf",
-      "auto": true,
-      "enabled": true,
-      "max_step": 5,
-      "sizing": "amount",
-      "first_amount_krw": 100000,
-      "step_factor": 1.0,
-      "drop_pct": 2.5,
-      "target_pct": 3.5,
-      "base_mode": "prev",
-      "first_entry": {
-        "mode": "manual",
-        "price": null
-      },
-      "note": "고배당 방어형 — 배당수익 + 차수 익절"
-    },
-    {
-      "symbol": "459580",
-      "name": "KODEX CD금리액티브(합성)",
+      "symbol": "069500",
+      "name": "KODEX 200",
       "market": "KOSPI",
       "tick": "etf",
       "auto": false,
       "enabled": true,
-      "max_step": 1,
+      "max_step": 20,
       "sizing": "amount",
-      "first_amount_krw": 100000,
+      "first_amount_krw": 1000000,
       "step_factor": 1.0,
-      "drop_pct": 50.0,
-      "target_pct": 50.0,
+      "drop_pct": 3.0,
+      "target_pct": 3.0,
       "base_mode": "prev",
       "first_entry": {
         "mode": "manual",
         "price": null
       },
-      "note": "원화 파킹 전용 — 유휴 원화 자동 매수, 매수 자금 부족 시 강제 매도"
+      "note": "키움 실계좌 동기화 (1~13차 · 156주)"
+    },
+    {
+      "symbol": "472150",
+      "name": "TIGER 배당커버드콜액티브",
+      "market": "KOSPI",
+      "tick": "etf",
+      "auto": false,
+      "enabled": true,
+      "max_step": 20,
+      "sizing": "amount",
+      "first_amount_krw": 1000000,
+      "step_factor": 1.0,
+      "drop_pct": 3.0,
+      "target_pct": 3.0,
+      "base_mode": "prev",
+      "first_entry": {
+        "mode": "manual",
+        "price": null
+      },
+      "note": "키움 실계좌 동기화 (1~15차 · 1,177주)"
+    },
+    {
+      "symbol": "0231Y0",
+      "name": "신영스팩12호",
+      "market": "KOSDAQ",
+      "tick": "stock",
+      "auto": false,
+      "enabled": true,
+      "max_step": 10,
+      "sizing": "amount",
+      "first_amount_krw": 1000000,
+      "step_factor": 1.0,
+      "drop_pct": 3.0,
+      "target_pct": 3.0,
+      "base_mode": "prev",
+      "first_entry": {
+        "mode": "manual",
+        "price": null
+      },
+      "note": "키움 실계좌 동기화 (1차 · 534주)"
     }
   ],
   "cash_parking": {
