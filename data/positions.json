@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T19:24:02+09:00",
+  "updated_at": "2026-12-15T01:04:37+09:00",
   "account_masked": "",
   "mode": {
     "env": "REAL",
-    "dry_run": true,
-    "run_mode": "offline"
+    "dry_run": false,
+    "run_mode": "live-data"
   },
   "cash_krw": 0.0,
   "parking_qty": 0,
@@ -25,9 +25,9 @@
       "price": 28875.0,
       "prev_close": 28590.0,
       "change_pct": 1.0,
-      "ma20": 28981.25,
-      "rsi14": 51.27,
-      "atr_pct": 5.06,
+      "ma20": 12214.5,
+      "rsi14": 61.11,
+      "atr_pct": 2.25,
       "tick": 5.0,
       "first_base_price": null,
       "started": false,
@@ -99,7 +99,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T19:24:01+09:00"
+      "last_run_at": "2026-12-15T01:04:33+09:00"
     },
     "161510": {
       "symbol": "161510",
@@ -107,9 +107,9 @@
       "price": 21755.0,
       "prev_close": 21720.0,
       "change_pct": 0.16,
-      "ma20": 21557.75,
-      "rsi14": 63.28,
-      "atr_pct": 2.08,
+      "ma20": 9530.65,
+      "rsi14": 45.24,
+      "atr_pct": 2.3,
       "tick": 5.0,
       "first_base_price": null,
       "started": false,
@@ -189,7 +189,7 @@
           "text": "161510 1차 매수 조건 도달 — 수동 모드(M) 알림"
         }
       ],
-      "last_run_at": "2026-12-14T19:24:01+09:00"
+      "last_run_at": "2026-12-15T01:04:33+09:00"
     },
     "459580": {
       "symbol": "459580",
@@ -197,9 +197,9 @@
       "price": 1074500.0,
       "prev_close": 1074400.0,
       "change_pct": 0.01,
-      "ma20": 1074463.0,
-      "rsi14": 37.67,
-      "atr_pct": 0.03,
+      "ma20": 963090.75,
+      "rsi14": 0.0,
+      "atr_pct": 0.02,
       "tick": 5.0,
       "first_base_price": null,
       "started": false,
@@ -219,10 +219,31 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T19:24:01+09:00"
+      "last_run_at": "2026-12-15T01:04:33+09:00"
     }
   },
-  "account_holdings": [],
+  "account_holdings": [
+    {
+      "symbol": "0205H0",
+      "name": "에스케이증권제14호기업인수목적",
+      "qty": 3176,
+      "avg_price": 1887.0,
+      "price": 1878.0,
+      "value": 5950819.0,
+      "pnl": -43182.0,
+      "currency": "KRW"
+    },
+    {
+      "symbol": "496070",
+      "name": "신한제16호스팩",
+      "qty": 248,
+      "avg_price": 2010.0,
+      "price": 1989.0,
+      "value": 492146.0,
+      "pnl": -6334.0,
+      "currency": "KRW"
+    }
+  ],
   "history": [],
   "last_run": {}
 }
