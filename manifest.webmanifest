@@ -1,0 +1,30 @@
+{
+  "name": "키움 스플릿 · 국내 KR",
+  "short_name": "키움 스플릿",
+  "description": "키움증권 국내 ETF 차수 분할매매 대시보드. KODEX 200TR · PLUS 고배당주 · CD금리 차수 현황 및 잔고 정보.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf5ff",
+  "theme_color": "#6d28d9",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

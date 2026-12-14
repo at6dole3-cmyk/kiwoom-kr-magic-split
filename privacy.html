@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보 안내 · 키움 스플릿</title>
+<style>
+  body { margin:0; background:#faf5ff; color:#0f172a; font-family: Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         font-size: 15px; line-height: 1.7; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px 80px; }
+  h1 { font-size: 21px; margin: 0 0 6px; color:#5b21b6; }
+  h2 { font-size: 15.5px; margin: 22px 0 6px; }
+  p, li { color:#334155; }
+  .tag { display:inline-block; font-size:11px; font-weight:800; color:#6d28d9; background:#f3e8ff;
+         border:1px solid #d8b4fe; border-radius:999px; padding:2px 9px; margin-bottom:10px; }
+  a { color:#5b21b6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">키움 스플릿 · 국내 KR</span>
+  <h1>개인정보 안내</h1>
+  <p>이 페이지는 키움증권 국내 ETF 매직스플릿의 <b>차수 현황을 보여 주는 정적 대시보드</b>입니다.
+     서버가 없고, 방문자의 정보를 수집·저장하지 않습니다.</p>
+  <h2>브라우저에 남는 것</h2>
+  <ul>
+    <li>GitHub 토큰(PAT)을 입력하면 이 브라우저의 <b>localStorage</b>에만 저장됩니다. 서버로 보내지 않습니다.</li>
+    <li>토큰은 설정을 저장하거나 엔진 실행을 요청할 때 GitHub API로만 전송됩니다.</li>
+    <li>브라우저 저장소를 지우면 토큰도 함께 사라집니다.</li>
+  </ul>
+  <h2>불러오는 것</h2>
+  <ul>
+    <li>이 저장소의 <code>data/positions.json</code>·<code>data/settings.json</code></li>
+    <li>비공개 엔진 저장소의 설정·상태(토큰을 넣었을 때만)</li>
+    <li>시세는 엔진이 조회한 값을 그대로 표시합니다(브라우저가 증권사에 직접 접속하지 않습니다).</li>
+  </ul>
+  <h2>주문</h2>
+  <p>이 페이지는 주문을 내지 않습니다. 주문은 비공개 저장소의 엔진이 GitHub Actions 또는 미니 PC 런처에서 수행합니다.
+     화면의 ‘주문’ 기능은 엔진의 워크플로를 <b>한 번 실행</b>하도록 요청하는 버튼입니다.</p>
+  <p><a href="./">← 대시보드로</a></p>
+</div>
+</body>
+</html>
