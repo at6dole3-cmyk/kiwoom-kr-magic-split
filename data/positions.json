@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T15:50:35+09:00",
+  "updated_at": "2026-12-15T15:55:46+09:00",
   "account_masked": "",
   "mode": {
     "env": "REAL",
@@ -12,6 +12,7 @@
   "pending_sell_krw": 0.0,
   "cash_total_krw": 1321060.0,
   "open_orders": [],
+  "open_orders_error": "",
   "parking_qty": 4,
   "totals": {
     "cost_krw": 37253486.0,
@@ -298,7 +299,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T15:50:31+09:00",
+      "last_run_at": "2026-12-15T15:55:43+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -582,7 +583,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T15:50:31+09:00",
+      "last_run_at": "2026-12-15T15:55:43+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -736,7 +737,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T15:50:31+09:00",
+      "last_run_at": "2026-12-15T15:55:43+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -773,7 +774,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T15:50:31+09:00",
+      "last_run_at": "2026-12-15T15:55:43+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
