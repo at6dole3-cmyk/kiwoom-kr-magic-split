@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T15:34:46+09:00",
+  "updated_at": "2026-12-15T15:40:17+09:00",
   "account_masked": "",
   "mode": {
     "env": "REAL",
@@ -10,13 +10,13 @@
   "cash_krw": 1321060.0,
   "parking_qty": 4,
   "totals": {
-    "cost_krw": 32950658.0,
-    "value_krw": 28757535.0,
-    "pnl_krw": -4193123.0,
-    "return_pct": -12.73,
+    "cost_krw": 37249255.0,
+    "value_krw": 33055819.0,
+    "pnl_krw": -4193436.0,
+    "return_pct": -11.26,
     "realized_pnl_krw": 0.0,
-    "filled_count": 30.0,
-    "symbols": 3.0
+    "filled_count": 31.0,
+    "symbols": 4.0
   },
   "symbols": {
     "069500": {
@@ -294,7 +294,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T15:34:42+09:00",
+      "last_run_at": "2026-12-15T15:40:13+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -578,7 +578,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T15:34:42+09:00",
+      "last_run_at": "2026-12-15T15:40:13+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -732,7 +732,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T15:34:42+09:00",
+      "last_run_at": "2026-12-15T15:40:13+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -743,14 +743,14 @@
     },
     "459580": {
       "symbol": "459580",
-      "name": "",
-      "price": 0.0,
-      "prev_close": 0.0,
-      "change_pct": 0.0,
-      "ma20": 0.0,
-      "rsi14": 0.0,
-      "atr_pct": 0.0,
-      "tick": 0.0,
+      "name": "KODEX CD금리액티브(합성)",
+      "price": 1074610.0,
+      "prev_close": 1074500.0,
+      "change_pct": 0.01,
+      "ma20": 1073273.9,
+      "rsi14": 100.0,
+      "atr_pct": 0.01,
+      "tick": 5.0,
       "first_base_price": null,
       "started": true,
       "steps": [
@@ -760,8 +760,8 @@
           "entry_price": 1074610.0,
           "qty": 4,
           "cost_krw": 4298596.46,
-          "target_price": 0.0,
-          "net_pct": 0.0,
+          "target_price": 1085440.0,
+          "net_pct": -0.01,
           "opened_at": "",
           "order_id": "",
           "source": "",
@@ -769,14 +769,14 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "",
-      "auto": null,
+      "last_run_at": "2026-12-15T15:40:13+09:00",
+      "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
       "manual_lock_at": "",
       "qty_mismatch_warning": "",
-      "broker_qty": null,
-      "expected_qty": null
+      "broker_qty": 4,
+      "expected_qty": 4
     }
   },
   "account_holdings": [
