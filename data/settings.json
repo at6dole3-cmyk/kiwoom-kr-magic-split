@@ -45,8 +45,8 @@
       "sizing": "amount",
       "first_amount_krw": 1000000,
       "step_factor": 1.0,
-      "drop_pct": 3.0,
-      "target_pct": 3.0,
+      "drop_pct": 5.0,
+      "target_pct": 5.0,
       "base_mode": "prev",
       "first_entry": {
         "mode": "manual",
@@ -65,8 +65,8 @@
       "sizing": "amount",
       "first_amount_krw": 1000000,
       "step_factor": 1.0,
-      "drop_pct": 3.0,
-      "target_pct": 3.0,
+      "drop_pct": 5.0,
+      "target_pct": 5.0,
       "base_mode": "prev",
       "first_entry": {
         "mode": "manual",
@@ -85,8 +85,8 @@
       "sizing": "amount",
       "first_amount_krw": 1000000,
       "step_factor": 1.0,
-      "drop_pct": 3.0,
-      "target_pct": 3.0,
+      "drop_pct": 5.0,
+      "target_pct": 5.0,
       "base_mode": "prev",
       "first_entry": {
         "mode": "manual",
