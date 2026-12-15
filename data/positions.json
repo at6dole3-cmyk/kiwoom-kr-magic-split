@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T15:33:39+09:00",
+  "updated_at": "2026-12-15T15:34:46+09:00",
   "account_masked": "",
   "mode": {
     "env": "REAL",
@@ -8,7 +8,7 @@
     "run_mode": "live-data"
   },
   "cash_krw": 1321060.0,
-  "parking_qty": 0,
+  "parking_qty": 4,
   "totals": {
     "cost_krw": 32950658.0,
     "value_krw": 28757535.0,
@@ -294,7 +294,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T15:33:37+09:00",
+      "last_run_at": "2026-12-15T15:34:42+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -578,7 +578,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T15:33:37+09:00",
+      "last_run_at": "2026-12-15T15:34:42+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -732,7 +732,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T15:33:37+09:00",
+      "last_run_at": "2026-12-15T15:34:42+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -740,6 +740,43 @@
       "qty_mismatch_warning": "",
       "broker_qty": 534,
       "expected_qty": 534
+    },
+    "459580": {
+      "symbol": "459580",
+      "name": "",
+      "price": 0.0,
+      "prev_close": 0.0,
+      "change_pct": 0.0,
+      "ma20": 0.0,
+      "rsi14": 0.0,
+      "atr_pct": 0.0,
+      "tick": 0.0,
+      "first_base_price": null,
+      "started": true,
+      "steps": [
+        {
+          "step": 1,
+          "status": "filled",
+          "entry_price": 1074610.0,
+          "qty": 4,
+          "cost_krw": 4298596.46,
+          "target_price": 0.0,
+          "net_pct": 0.0,
+          "opened_at": "",
+          "order_id": "",
+          "source": "",
+          "simulated": false
+        }
+      ],
+      "alerts": [],
+      "last_run_at": "",
+      "auto": null,
+      "manual_lock": false,
+      "manual_lock_reason": "",
+      "manual_lock_at": "",
+      "qty_mismatch_warning": "",
+      "broker_qty": null,
+      "expected_qty": null
     }
   },
   "account_holdings": [
