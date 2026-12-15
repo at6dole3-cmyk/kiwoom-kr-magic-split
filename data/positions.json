@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T10:43:42+09:00",
+  "updated_at": "2026-12-15T10:44:45+09:00",
   "account_masked": "",
   "mode": {
     "env": "REAL",
@@ -11,8 +11,8 @@
   "parking_qty": 0,
   "totals": {
     "cost_krw": 37307507.0,
-    "value_krw": 28637018.0,
-    "pnl_krw": -8670489.0,
+    "value_krw": 28635952.0,
+    "pnl_krw": -8671555.0,
     "return_pct": -23.24,
     "realized_pnl_krw": 0.0,
     "filled_count": 30.0,
@@ -294,7 +294,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T10:43:40+09:00"
+      "last_run_at": "2026-12-15T10:44:43+09:00"
     },
     "472150": {
       "symbol": "472150",
@@ -656,14 +656,14 @@
           "text": "472150 17차 매수 조건 도달 — 수동 모드(M) 알림"
         }
       ],
-      "last_run_at": "2026-12-15T10:43:40+09:00"
+      "last_run_at": "2026-12-15T10:44:43+09:00"
     },
     "0231Y0": {
       "symbol": "0231Y0",
       "name": "신영스팩12호",
-      "price": 1876.0,
+      "price": 1874.0,
       "prev_close": 1878.0,
-      "change_pct": -0.11,
+      "change_pct": -0.21,
       "ma20": 0.0,
       "rsi14": 0.0,
       "atr_pct": 0.0,
@@ -678,7 +678,7 @@
           "qty": 534,
           "cost_krw": 999114.0,
           "target_price": 1932.0,
-          "net_pct": 0.06,
+          "net_pct": -0.05,
           "opened_at": "2026-12-04T09:30:00+09:00",
           "order_id": "sync-kiwoom-1",
           "source": "kiwoom-app-sync",
@@ -803,7 +803,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T10:43:40+09:00"
+      "last_run_at": "2026-12-15T10:44:43+09:00"
     }
   },
   "account_holdings": [],
