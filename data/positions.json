@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T11:50:24+09:00",
+  "updated_at": "2026-12-15T11:51:26+09:00",
   "account_masked": "",
   "mode": {
     "env": "REAL",
@@ -11,8 +11,8 @@
   "parking_qty": 0,
   "totals": {
     "cost_krw": 37307507.0,
-    "value_krw": 28591656.0,
-    "pnl_krw": -8715851.0,
+    "value_krw": 28590876.0,
+    "pnl_krw": -8716631.0,
     "return_pct": -23.36,
     "realized_pnl_krw": 0.0,
     "filled_count": 30.0,
@@ -22,9 +22,9 @@
     "069500": {
       "symbol": "069500",
       "name": "KODEX 200",
-      "price": 77000.0,
+      "price": 76995.0,
       "prev_close": 79655.0,
-      "change_pct": -3.33,
+      "change_pct": -3.34,
       "ma20": 79815.25,
       "rsi14": 56.12,
       "atr_pct": 4.78,
@@ -65,7 +65,7 @@
           "qty": 18,
           "cost_krw": 1969470.0,
           "target_price": 113605.0,
-          "net_pct": -29.63,
+          "net_pct": -29.64,
           "opened_at": "2026-10-07T09:30:00+09:00",
           "order_id": "sync-kiwoom-3",
           "source": "kiwoom-app-sync",
@@ -91,7 +91,7 @@
           "qty": 9,
           "cost_krw": 938880.0,
           "target_price": 108315.0,
-          "net_pct": -26.19,
+          "net_pct": -26.2,
           "opened_at": "2026-10-12T09:30:00+09:00",
           "order_id": "sync-kiwoom-5",
           "source": "kiwoom-app-sync",
@@ -104,7 +104,7 @@
           "qty": 9,
           "cost_krw": 920385.0,
           "target_price": 106180.0,
-          "net_pct": -24.71,
+          "net_pct": -24.72,
           "opened_at": "2026-10-12T09:30:00+09:00",
           "order_id": "sync-kiwoom-6",
           "source": "kiwoom-app-sync",
@@ -156,7 +156,7 @@
           "qty": 11,
           "cost_krw": 993355.0,
           "target_price": 93765.0,
-          "net_pct": -14.74,
+          "net_pct": -14.75,
           "opened_at": "2026-11-03T09:30:00+09:00",
           "order_id": "sync-kiwoom-10",
           "source": "kiwoom-app-sync",
@@ -169,7 +169,7 @@
           "qty": 11,
           "cost_krw": 963875.0,
           "target_price": 90980.0,
-          "net_pct": -12.13,
+          "net_pct": -12.14,
           "opened_at": "2026-11-04T09:30:00+09:00",
           "order_id": "sync-kiwoom-11",
           "source": "kiwoom-app-sync",
@@ -195,7 +195,7 @@
           "qty": 12,
           "cost_krw": 949200.0,
           "target_price": 82130.0,
-          "net_pct": -2.66,
+          "net_pct": -2.67,
           "opened_at": "2026-12-11T09:30:00+09:00",
           "order_id": "sync-kiwoom-13",
           "source": "kiwoom-app-sync",
@@ -294,7 +294,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T11:50:22+09:00"
+      "last_run_at": "2026-12-15T11:51:24+09:00"
     },
     "472150": {
       "symbol": "472150",
@@ -656,7 +656,7 @@
           "text": "472150 17차 매수 조건 도달 — 수동 모드(M) 알림"
         }
       ],
-      "last_run_at": "2026-12-15T11:50:22+09:00"
+      "last_run_at": "2026-12-15T11:51:24+09:00"
     },
     "0231Y0": {
       "symbol": "0231Y0",
@@ -803,7 +803,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T11:50:22+09:00"
+      "last_run_at": "2026-12-15T11:51:24+09:00"
     }
   },
   "account_holdings": [],
