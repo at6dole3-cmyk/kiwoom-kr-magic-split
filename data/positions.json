@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T15:26:31+09:00",
+  "updated_at": "2026-12-15T15:27:40+09:00",
   "account_masked": "",
   "mode": {
     "env": "REAL",
@@ -294,7 +294,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T15:26:29+09:00",
+      "last_run_at": "2026-12-15T15:27:37+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -663,7 +663,7 @@
           "text": "472150 17차 매수 조건 도달 — 수동 모드(M) 알림"
         }
       ],
-      "last_run_at": "2026-12-15T15:26:29+09:00",
+      "last_run_at": "2026-12-15T15:27:37+09:00",
       "auto": false,
       "manual_lock": true,
       "manual_lock_reason": "⚠️ 수량 불일치: 증권사 1079주 ≠ 대시보드 1151주 — 추가 매매 방지를 위해 수동 모드로 전환됨",
@@ -817,7 +817,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T15:26:29+09:00",
+      "last_run_at": "2026-12-15T15:27:37+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
