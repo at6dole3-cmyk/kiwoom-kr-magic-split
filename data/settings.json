@@ -4,7 +4,7 @@
   "updated_at": "2026-12-15T06:15:12.892Z",
   "mode": {
     "env": "REAL",
-    "dry_run": true
+    "dry_run": false
   },
   "fees": {
     "buy_pct": 0.00364,
