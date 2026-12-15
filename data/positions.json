@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T13:19:47+09:00",
+  "updated_at": "2026-12-15T13:20:47+09:00",
   "account_masked": "",
   "mode": {
     "env": "REAL",
@@ -11,8 +11,8 @@
   "parking_qty": 0,
   "totals": {
     "cost_krw": 37307507.0,
-    "value_krw": 28271303.0,
-    "pnl_krw": -9036204.0,
+    "value_krw": 28272083.0,
+    "pnl_krw": -9035424.0,
     "return_pct": -24.22,
     "realized_pnl_krw": 0.0,
     "filled_count": 30.0,
@@ -22,11 +22,11 @@
     "069500": {
       "symbol": "069500",
       "name": "KODEX 200",
-      "price": 76090.0,
+      "price": 76095.0,
       "prev_close": 79655.0,
-      "change_pct": -4.48,
-      "ma20": 79769.75,
-      "rsi14": 54.55,
+      "change_pct": -4.47,
+      "ma20": 79770.5,
+      "rsi14": 54.57,
       "atr_pct": 4.91,
       "tick": 5.0,
       "first_base_price": 113960.0,
@@ -39,7 +39,7 @@
           "qty": 8,
           "cost_krw": 911680.0,
           "target_price": 118325.0,
-          "net_pct": -33.24,
+          "net_pct": -33.23,
           "opened_at": "2026-09-23T09:30:00+09:00",
           "order_id": "sync-kiwoom-1",
           "source": "kiwoom-app-sync",
@@ -78,7 +78,7 @@
           "qty": 23,
           "cost_krw": 2466980.0,
           "target_price": 111370.0,
-          "net_pct": -29.07,
+          "net_pct": -29.06,
           "opened_at": "2026-10-08T09:30:00+09:00",
           "order_id": "sync-kiwoom-4",
           "source": "kiwoom-app-sync",
@@ -91,7 +91,7 @@
           "qty": 9,
           "cost_krw": 938880.0,
           "target_price": 108315.0,
-          "net_pct": -27.07,
+          "net_pct": -27.06,
           "opened_at": "2026-10-12T09:30:00+09:00",
           "order_id": "sync-kiwoom-5",
           "source": "kiwoom-app-sync",
@@ -130,7 +130,7 @@
           "qty": 10,
           "cost_krw": 965750.0,
           "target_price": 100275.0,
-          "net_pct": -21.22,
+          "net_pct": -21.21,
           "opened_at": "2026-10-13T09:30:00+09:00",
           "order_id": "sync-kiwoom-8",
           "source": "kiwoom-app-sync",
@@ -143,7 +143,7 @@
           "qty": 10,
           "cost_krw": 937000.0,
           "target_price": 97290.0,
-          "net_pct": -18.8,
+          "net_pct": -18.79,
           "opened_at": "2026-10-29T09:30:00+09:00",
           "order_id": "sync-kiwoom-9",
           "source": "kiwoom-app-sync",
@@ -156,7 +156,7 @@
           "qty": 11,
           "cost_krw": 993355.0,
           "target_price": 93765.0,
-          "net_pct": -15.75,
+          "net_pct": -15.74,
           "opened_at": "2026-11-03T09:30:00+09:00",
           "order_id": "sync-kiwoom-10",
           "source": "kiwoom-app-sync",
@@ -169,7 +169,7 @@
           "qty": 11,
           "cost_krw": 963875.0,
           "target_price": 90980.0,
-          "net_pct": -13.17,
+          "net_pct": -13.16,
           "opened_at": "2026-11-04T09:30:00+09:00",
           "order_id": "sync-kiwoom-11",
           "source": "kiwoom-app-sync",
@@ -182,7 +182,7 @@
           "qty": 12,
           "cost_krw": 998820.0,
           "target_price": 86425.0,
-          "net_pct": -8.59,
+          "net_pct": -8.58,
           "opened_at": "2026-12-04T09:30:00+09:00",
           "order_id": "sync-kiwoom-12",
           "source": "kiwoom-app-sync",
@@ -294,7 +294,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T13:19:45+09:00"
+      "last_run_at": "2026-12-15T13:20:45+09:00"
     },
     "472150": {
       "symbol": "472150",
@@ -304,7 +304,7 @@
       "change_pct": -4.56,
       "ma20": 13984.45,
       "rsi14": 55.19,
-      "atr_pct": 4.68,
+      "atr_pct": 4.69,
       "tick": 5.0,
       "first_base_price": 21360.0,
       "started": true,
@@ -656,7 +656,7 @@
           "text": "472150 17차 매수 조건 도달 — 수동 모드(M) 알림"
         }
       ],
-      "last_run_at": "2026-12-15T13:19:45+09:00"
+      "last_run_at": "2026-12-15T13:20:45+09:00"
     },
     "0231Y0": {
       "symbol": "0231Y0",
@@ -803,7 +803,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T13:19:45+09:00"
+      "last_run_at": "2026-12-15T13:20:45+09:00"
     }
   },
   "account_holdings": [],
