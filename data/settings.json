@@ -25,7 +25,7 @@
   },
   "adaptive": {
     "enabled": true,
-    "note": "매수 4.5%·매도 3.5% 기준 좁은 가변(0.85~1.25배)"
+    "note": "매수·매도 4.5% 기준 좁은 가변(0.85~1.25배)"
   },
   "price_buffer_pct": 0.0,
   "notify_events": [
@@ -46,7 +46,7 @@
       "first_amount_krw": 1000000,
       "step_factor": 1.0,
       "drop_pct": 4.5,
-      "target_pct": 3.5,
+      "target_pct": 4.5,
       "base_mode": "prev",
       "first_entry": {
         "mode": "manual",
@@ -66,7 +66,7 @@
       "first_amount_krw": 1000000,
       "step_factor": 1.0,
       "drop_pct": 4.5,
-      "target_pct": 3.5,
+      "target_pct": 4.5,
       "base_mode": "prev",
       "first_entry": {
         "mode": "manual",
@@ -86,7 +86,7 @@
       "first_amount_krw": 1000000,
       "step_factor": 1.0,
       "drop_pct": 4.5,
-      "target_pct": 3.5,
+      "target_pct": 4.5,
       "base_mode": "prev",
       "first_entry": {
         "mode": "manual",
