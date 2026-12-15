@@ -7,11 +7,11 @@
     "dry_run": false
   },
   "fees": {
-    "buy_pct": 0.00364,
-    "sell_pct": 0.00364,
+    "buy_pct": 0.015,
+    "sell_pct": 0.015,
     "tax_pct": 0,
     "extra_sell_pct": 0,
-    "note": "위탁수수료 0% 이벤트 + 유관기관 제비용 0.00364%. 국내 ETF 는 증권거래세 0%."
+    "note": "키움 비대면 수수료 0.015% 적용 (국내 ETF 증권거래세 0%)"
   },
   "safety": {
     "max_capital_krw": 50000000,
