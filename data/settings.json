@@ -95,6 +95,26 @@
         "price": null
       },
       "note": "키움 실계좌 동기화 (1차 · 534주)"
+    },
+    {
+      "symbol": "459580",
+      "name": "KODEX CD금리액티브(합성)",
+      "market": "KOSPI",
+      "tick": "etf",
+      "auto": false,
+      "enabled": true,
+      "max_step": 1,
+      "sizing": "amount",
+      "first_amount_krw": 1000000,
+      "step_factor": 1.0,
+      "drop_pct": 1.0,
+      "target_pct": 1.0,
+      "base_mode": "prev",
+      "first_entry": {
+        "mode": "manual",
+        "price": null
+      },
+      "note": "유휴 현금 파킹 전용(수동 M)"
     }
   ],
   "cash_parking": {
