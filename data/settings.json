@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "",
-  "updated_at": "2026-12-14T19:23:59+09:00",
+  "updated_at": "2026-12-15T06:14:34.470Z",
   "mode": {
     "env": "REAL",
     "dry_run": true
@@ -9,8 +9,8 @@
   "fees": {
     "buy_pct": 0.00364,
     "sell_pct": 0.00364,
-    "tax_pct": 0.0,
-    "extra_sell_pct": 0.0,
+    "tax_pct": 0,
+    "extra_sell_pct": 0,
     "note": "위탁수수료 0% 이벤트 + 유관기관 제비용 0.00364%. 국내 ETF 는 증권거래세 0%."
   },
   "safety": {
@@ -27,7 +27,7 @@
     "enabled": true,
     "note": "매수·매도 4.5% 기준 좁은 가변(0.85~1.25배)"
   },
-  "price_buffer_pct": 0.0,
+  "price_buffer_pct": 0,
   "notify_events": [
     "buy",
     "sell"
@@ -44,7 +44,7 @@
       "max_step": 20,
       "sizing": "amount",
       "first_amount_krw": 1000000,
-      "step_factor": 1.0,
+      "step_factor": 1,
       "drop_pct": 4.5,
       "target_pct": 4.5,
       "base_mode": "prev",
@@ -64,7 +64,7 @@
       "max_step": 20,
       "sizing": "amount",
       "first_amount_krw": 1000000,
-      "step_factor": 1.0,
+      "step_factor": 1,
       "drop_pct": 4.5,
       "target_pct": 4.5,
       "base_mode": "prev",
@@ -79,13 +79,13 @@
       "name": "신영스팩12호",
       "market": "KOSDAQ",
       "tick": "stock",
-      "auto": false,
+      "auto": true,
       "enabled": true,
       "max_step": 10,
       "sizing": "amount",
       "first_amount_krw": 1000000,
-      "step_factor": 1.0,
-      "drop_pct": 4.5,
+      "step_factor": 1,
+      "drop_pct": 1,
       "target_pct": 4.5,
       "base_mode": "prev",
       "first_entry": {
