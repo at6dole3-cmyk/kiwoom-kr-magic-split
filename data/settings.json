@@ -24,8 +24,8 @@
     }
   },
   "adaptive": {
-    "enabled": false,
-    "note": "고정 간격 모드 (매수 -5.0% · 매도 +3.5%)"
+    "enabled": true,
+    "note": "매수 4.0%·매도 3.5% 기준 좁은 가변(0.85~1.25배)"
   },
   "price_buffer_pct": 0.0,
   "notify_events": [
@@ -45,7 +45,7 @@
       "sizing": "amount",
       "first_amount_krw": 1000000,
       "step_factor": 1.0,
-      "drop_pct": 5.0,
+      "drop_pct": 4.0,
       "target_pct": 3.5,
       "base_mode": "prev",
       "first_entry": {
@@ -65,7 +65,7 @@
       "sizing": "amount",
       "first_amount_krw": 1000000,
       "step_factor": 1.0,
-      "drop_pct": 5.0,
+      "drop_pct": 4.0,
       "target_pct": 3.5,
       "base_mode": "prev",
       "first_entry": {
@@ -85,7 +85,7 @@
       "sizing": "amount",
       "first_amount_krw": 1000000,
       "step_factor": 1.0,
-      "drop_pct": 5.0,
+      "drop_pct": 4.0,
       "target_pct": 3.5,
       "base_mode": "prev",
       "first_entry": {
