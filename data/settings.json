@@ -32,7 +32,9 @@
     "buy",
     "sell"
   ],
-  "baseline_holdings": {},
+  "baseline_holdings": {
+    "472150": -72
+  },
   "symbols": [
     {
       "symbol": "069500",
@@ -59,7 +61,7 @@
       "name": "TIGER 배당커버드콜액티브",
       "market": "KOSPI",
       "tick": "etf",
-      "auto": false,
+      "auto": true,
       "enabled": true,
       "max_step": 20,
       "sizing": "amount",
@@ -72,7 +74,7 @@
         "mode": "manual",
         "price": null
       },
-      "note": "키움 실계좌 동기화 (1~15차 · 1,177주)"
+      "note": "타계좌 72주(16차) 이체 전까지 -72 보정(12/17 이체 예정)"
     },
     {
       "symbol": "0231Y0",
