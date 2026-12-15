@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "",
-  "updated_at": "2026-12-15T06:14:34.470Z",
+  "updated_at": "2026-12-15T06:15:09.918Z",
   "mode": {
     "env": "REAL",
     "dry_run": true
@@ -39,7 +39,7 @@
       "name": "KODEX 200",
       "market": "KOSPI",
       "tick": "etf",
-      "auto": false,
+      "auto": true,
       "enabled": true,
       "max_step": 20,
       "sizing": "amount",
