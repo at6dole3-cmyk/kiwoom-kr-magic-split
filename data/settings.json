@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "",
-  "updated_at": "2026-12-16T04:31:25.621Z",
+  "updated_at": "2026-12-15T06:15:12.892Z",
   "mode": {
     "env": "REAL",
     "dry_run": false
@@ -47,8 +47,8 @@
       "sizing": "amount",
       "first_amount_krw": 1000000,
       "step_factor": 1,
-      "drop_pct": 5,
-      "target_pct": 5,
+      "drop_pct": 4.5,
+      "target_pct": 4.5,
       "base_mode": "prev",
       "first_entry": {
         "mode": "manual",
@@ -67,8 +67,8 @@
       "sizing": "amount",
       "first_amount_krw": 1000000,
       "step_factor": 1,
-      "drop_pct": 5,
-      "target_pct": 5,
+      "drop_pct": 4.5,
+      "target_pct": 4.5,
       "base_mode": "prev",
       "first_entry": {
         "mode": "manual",
@@ -106,9 +106,9 @@
       "max_step": 1,
       "sizing": "amount",
       "first_amount_krw": 1000000,
-      "step_factor": 1,
-      "drop_pct": 1,
-      "target_pct": 1,
+      "step_factor": 1.0,
+      "drop_pct": 1.0,
+      "target_pct": 1.0,
       "base_mode": "prev",
       "first_entry": {
         "mode": "manual",
