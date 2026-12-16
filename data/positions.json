@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T14:04:11+09:00",
+  "updated_at": "2026-12-16T14:05:18+09:00",
   "account_masked": "",
   "mode": {
     "env": "REAL",
@@ -16,8 +16,8 @@
   "parking_qty": 4,
   "totals": {
     "cost_krw": 41610830.0,
-    "value_krw": 33482109.0,
-    "pnl_krw": -8128721.0,
+    "value_krw": 33482089.0,
+    "pnl_krw": -8128741.0,
     "return_pct": -19.54,
     "realized_pnl_krw": 0.0,
     "filled_count": 31.0,
@@ -299,7 +299,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-16T14:04:07+09:00",
+      "last_run_at": "2026-12-16T14:05:15+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -583,7 +583,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-16T14:04:07+09:00",
+      "last_run_at": "2026-12-16T14:05:15+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -737,7 +737,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-16T14:04:07+09:00",
+      "last_run_at": "2026-12-16T14:05:15+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -749,10 +749,10 @@
     "459580": {
       "symbol": "459580",
       "name": "KODEX CD금리액티브(합성)",
-      "price": 1074715.0,
+      "price": 1074710.0,
       "prev_close": 1074610.0,
       "change_pct": 0.01,
-      "ma20": 1073418.55,
+      "ma20": 1073418.3,
       "rsi14": 100.0,
       "atr_pct": 0.01,
       "tick": 5.0,
@@ -774,7 +774,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-16T14:04:07+09:00",
+      "last_run_at": "2026-12-16T14:05:15+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -810,9 +810,9 @@
       "name": "KODEX CD금리액티브(합성)",
       "qty": 4,
       "avg_price": 1074610.0,
-      "price": 1074715.0,
-      "value": 4297580.0,
-      "pnl": -860.0,
+      "price": 1074710.0,
+      "value": 4297560.0,
+      "pnl": -880.0,
       "currency": "KRW"
     },
     {
@@ -820,9 +820,9 @@
       "name": "TIGER 배당커버드콜액티브",
       "qty": 1079,
       "avg_price": 16111.0,
-      "price": 13830.0,
-      "value": 14917740.0,
-      "pnl": -2466730.0,
+      "price": 13815.0,
+      "value": 14901555.0,
+      "pnl": -2482915.0,
       "currency": "KRW"
     }
   ],
