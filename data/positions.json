@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T14:33:24+09:00",
+  "updated_at": "2026-12-16T14:34:29+09:00",
   "account_masked": "",
   "mode": {
     "env": "REAL",
@@ -299,7 +299,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-16T14:33:21+09:00",
+      "last_run_at": "2026-12-16T14:34:24+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -583,7 +583,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-16T14:33:21+09:00",
+      "last_run_at": "2026-12-16T14:34:24+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -737,7 +737,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-16T14:33:21+09:00",
+      "last_run_at": "2026-12-16T14:34:24+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -774,7 +774,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-16T14:33:21+09:00",
+      "last_run_at": "2026-12-16T14:34:24+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -800,9 +800,9 @@
       "name": "KODEX 200",
       "qty": 156,
       "avg_price": 87004.0,
-      "price": 78670.0,
-      "value": 12268650.0,
-      "pnl": -1304121.0,
+      "price": 78655.0,
+      "value": 12266310.0,
+      "pnl": -1306461.0,
       "currency": "KRW"
     },
     {
@@ -820,9 +820,9 @@
       "name": "TIGER 배당커버드콜액티브",
       "qty": 1079,
       "avg_price": 16111.0,
-      "price": 13815.0,
-      "value": 14901555.0,
-      "pnl": -2482915.0,
+      "price": 13810.0,
+      "value": 14896160.0,
+      "pnl": -2488310.0,
       "currency": "KRW"
     }
   ],
