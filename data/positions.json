@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T14:20:20+09:00",
+  "updated_at": "2026-12-16T14:21:26+09:00",
   "account_masked": "",
   "mode": {
     "env": "REAL",
@@ -16,8 +16,8 @@
   "parking_qty": 4,
   "totals": {
     "cost_krw": 41610830.0,
-    "value_krw": 33546011.0,
-    "pnl_krw": -8064818.0,
+    "value_krw": 33546019.0,
+    "pnl_krw": -8064810.0,
     "return_pct": -19.38,
     "realized_pnl_krw": 0.0,
     "filled_count": 31.0,
@@ -299,7 +299,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-16T14:20:16+09:00",
+      "last_run_at": "2026-12-16T14:21:22+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -583,7 +583,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-16T14:20:16+09:00",
+      "last_run_at": "2026-12-16T14:21:22+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -737,7 +737,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-16T14:20:16+09:00",
+      "last_run_at": "2026-12-16T14:21:22+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -749,10 +749,10 @@
     "459580": {
       "symbol": "459580",
       "name": "KODEX CD금리액티브(합성)",
-      "price": 1074710.0,
+      "price": 1074712.0,
       "prev_close": 1074610.0,
       "change_pct": 0.01,
-      "ma20": 1073418.3,
+      "ma20": 1073418.4,
       "rsi14": 100.0,
       "atr_pct": 0.01,
       "tick": 5.0,
@@ -774,7 +774,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-16T14:20:16+09:00",
+      "last_run_at": "2026-12-16T14:21:22+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -800,9 +800,9 @@
       "name": "KODEX 200",
       "qty": 156,
       "avg_price": 87004.0,
-      "price": 78845.0,
-      "value": 12295950.0,
-      "pnl": -1276821.0,
+      "price": 78855.0,
+      "value": 12297510.0,
+      "pnl": -1275261.0,
       "currency": "KRW"
     },
     {
@@ -810,9 +810,9 @@
       "name": "KODEX CD금리액티브(합성)",
       "qty": 4,
       "avg_price": 1074610.0,
-      "price": 1074710.0,
-      "value": 4297560.0,
-      "pnl": -880.0,
+      "price": 1074712.0,
+      "value": 4297568.0,
+      "pnl": -872.0,
       "currency": "KRW"
     },
     {
