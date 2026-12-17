@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T09:40:14+09:00",
+  "updated_at": "2026-12-17T09:41:15+09:00",
   "account_masked": "",
   "mode": {
     "env": "REAL",
@@ -16,8 +16,8 @@
   "parking_qty": 4,
   "totals": {
     "cost_krw": 42160032.0,
-    "value_krw": 34405092.0,
-    "pnl_krw": -7754940.0,
+    "value_krw": 34404780.0,
+    "pnl_krw": -7755252.0,
     "return_pct": -18.39,
     "realized_pnl_krw": 0.0,
     "filled_count": 31.0,
@@ -27,11 +27,11 @@
     "069500": {
       "symbol": "069500",
       "name": "KODEX 200",
-      "price": 79682.0,
+      "price": 79680.0,
       "prev_close": 78300.0,
-      "change_pct": 1.77,
-      "ma20": 79738.75,
-      "rsi14": 55.04,
+      "change_pct": 1.76,
+      "ma20": 79738.25,
+      "rsi14": 55.02,
       "atr_pct": 4.64,
       "tick": 5.0,
       "first_base_price": 113960.0,
@@ -83,7 +83,7 @@
           "qty": 23,
           "cost_krw": 2466980.0,
           "target_price": 112660.0,
-          "net_pct": -25.73,
+          "net_pct": -25.74,
           "opened_at": "2026-10-08T09:30:00+09:00",
           "order_id": "sync-kiwoom-4",
           "source": "kiwoom-app-sync",
@@ -200,7 +200,7 @@
           "qty": 12,
           "cost_krw": 949200.0,
           "target_price": 83080.0,
-          "net_pct": 0.71,
+          "net_pct": 0.7,
           "opened_at": "2026-12-11T09:30:00+09:00",
           "order_id": "sync-kiwoom-13",
           "source": "kiwoom-app-sync",
@@ -299,7 +299,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-17T09:40:11+09:00",
+      "last_run_at": "2026-12-17T09:41:12+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -583,7 +583,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-17T09:40:11+09:00",
+      "last_run_at": "2026-12-17T09:41:12+09:00",
       "auto": false,
       "manual_lock": true,
       "manual_lock_reason": "⚠️ 수량 불일치: 증권사 1262주 ≠ 대시보드 1190주 (기존보유 -72주 제외) — 추가 매매 방지를 위해 수동 모드로 전환됨",
@@ -737,7 +737,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-17T09:40:11+09:00",
+      "last_run_at": "2026-12-17T09:41:12+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -774,7 +774,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-17T09:40:11+09:00",
+      "last_run_at": "2026-12-17T09:41:12+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -800,9 +800,9 @@
       "name": "KODEX 200",
       "qty": 156,
       "avg_price": 87004.0,
-      "price": 79690.0,
-      "value": 12427750.0,
-      "pnl": -1145021.0,
+      "price": 79680.0,
+      "value": 12426190.0,
+      "pnl": -1146581.0,
       "currency": "KRW"
     },
     {
@@ -820,9 +820,9 @@
       "name": "TIGER 배당커버드콜액티브",
       "qty": 1190,
       "avg_price": 16044.0,
-      "price": 14020.0,
-      "value": 16678440.0,
-      "pnl": -2414994.0,
+      "price": 14015.0,
+      "value": 16672490.0,
+      "pnl": -2420944.0,
       "currency": "KRW"
     }
   ],
