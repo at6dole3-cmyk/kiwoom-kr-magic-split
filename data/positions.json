@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T16:12:14+09:00",
+  "updated_at": "2026-12-18T16:17:30+09:00",
   "account_masked": "",
   "mode": {
     "env": "REAL",
@@ -17,9 +17,9 @@
   "parking_qty": 4,
   "totals": {
     "cost_krw": 41610830.0,
-    "value_krw": 33973714.0,
-    "pnl_krw": -7637116.0,
-    "return_pct": -18.35,
+    "value_krw": 33971582.0,
+    "pnl_krw": -7639247.0,
+    "return_pct": -18.36,
     "realized_pnl_krw": 30.0,
     "filled_count": 31.0,
     "symbols": 4.0
@@ -300,7 +300,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-18T16:12:09+09:00",
+      "last_run_at": "2026-12-18T16:17:26+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -584,7 +584,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-18T16:12:09+09:00",
+      "last_run_at": "2026-12-18T16:17:26+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -596,9 +596,9 @@
     "0231Y0": {
       "symbol": "0231Y0",
       "name": "신영스팩12호",
-      "price": 1883.0,
+      "price": 1879.0,
       "prev_close": 1882.0,
-      "change_pct": 0.05,
+      "change_pct": -0.16,
       "ma20": 0.0,
       "rsi14": 0.0,
       "atr_pct": 0.0,
@@ -613,7 +613,7 @@
           "qty": 534,
           "cost_krw": 999114.0,
           "target_price": 1960.0,
-          "net_pct": 0.41,
+          "net_pct": 0.2,
           "opened_at": "2026-12-04T09:30:00+09:00",
           "order_id": "sync-kiwoom-1",
           "source": "kiwoom-app-sync",
@@ -738,7 +738,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-18T16:12:09+09:00",
+      "last_run_at": "2026-12-18T16:17:26+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -775,7 +775,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-18T16:12:09+09:00",
+      "last_run_at": "2026-12-18T16:17:26+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -791,9 +791,9 @@
       "name": "신영스팩12호",
       "qty": 534,
       "avg_price": 1871.0,
-      "price": 1883.0,
-      "value": 1003221.0,
-      "pnl": 4107.0,
+      "price": 1879.0,
+      "value": 1001090.0,
+      "pnl": 1976.0,
       "currency": "KRW"
     },
     {
