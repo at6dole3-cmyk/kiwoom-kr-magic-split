@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T05:27:48+09:00",
+  "updated_at": "2026-12-22T05:30:09+09:00",
   "account_masked": "",
   "mode": {
     "env": "REAL",
@@ -17,9 +17,9 @@
   "parking_qty": 5,
   "totals": {
     "cost_krw": 41691757.0,
-    "value_krw": 34918559.0,
-    "pnl_krw": -6773198.0,
-    "return_pct": -16.25,
+    "value_krw": 34919625.0,
+    "pnl_krw": -6772132.0,
+    "return_pct": -16.24,
     "realized_pnl_krw": 49764.0,
     "filled_count": 30.0,
     "symbols": 4.0
@@ -300,7 +300,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-22T05:27:44+09:00",
+      "last_run_at": "2026-12-22T05:30:05+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -584,7 +584,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-22T05:27:44+09:00",
+      "last_run_at": "2026-12-22T05:30:05+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -596,8 +596,8 @@
     "0231Y0": {
       "symbol": "0231Y0",
       "name": "신영스팩12호",
-      "price": 1882.0,
-      "prev_close": 1882.0,
+      "price": 1884.0,
+      "prev_close": 1884.0,
       "change_pct": 0.0,
       "ma20": 0.0,
       "rsi14": 0.0,
@@ -613,7 +613,7 @@
           "qty": 534,
           "cost_krw": 999114.0,
           "target_price": 1960.0,
-          "net_pct": 0.36,
+          "net_pct": 0.46,
           "opened_at": "2026-12-04T09:30:00+09:00",
           "order_id": "sync-kiwoom-1",
           "source": "kiwoom-app-sync",
@@ -738,7 +738,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-22T05:27:44+09:00",
+      "last_run_at": "2026-12-22T05:30:05+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -775,7 +775,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-22T05:27:44+09:00",
+      "last_run_at": "2026-12-22T05:30:05+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
