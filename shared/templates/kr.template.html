@@ -176,6 +176,12 @@
   .toggle-row input:checked + .toggle-track .toggle-knob { transform: translateX(19px); }
   .toggle-row input:focus-visible + .toggle-track { outline: 2px solid var(--brand, #2563eb); outline-offset: 2px; }
   .toggle-note { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  /* ── 공모주 초단타(ipo-scalp) 설정 카드 ── */
+  .ipo-tag { display: inline-flex; align-items: center; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: var(--brand-soft, #eff6ff); color: var(--brand-dark, #1d4ed8); border: 1px solid var(--brand-line, #bfdbfe); font-size: 10.5px; font-weight: 800; vertical-align: middle; }
+  .ipo-status { margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+  .ipo-status.ok { color: var(--green); font-weight: 700; }
+  .ipo-status.err { color: var(--red); font-weight: 700; }
+  .ipo-status[hidden] { display: none; }
 
   /* ── 매매폭 방식(고정값 / Adaptive) — 종목 설정 모달 ── */
   .cfg-mode-band {
@@ -999,6 +1005,25 @@
         <div class="btn-row">
           <button type="button" class="btn gray full" id="btnSavePat">토큰 저장</button>
         </div>
+      </div>
+      <div class="card" id="ipoScalpCard" data-app="{{APP_REPO_NAME}}">
+        <h3>공모주 초단타 설정 <span class="ipo-tag">ipo-scalp</span></h3>
+        <p class="toggle-note" style="margin:0 0 10px">저장하면 GitHub <b>at6dole3-cmyk/ipo-scalp</b> 저장소의 <b>config.example.json</b> 에 반영됩니다. 나머지 항목은 그대로 두고 아래 값만 바꿉니다.</p>
+        <div class="form-grid">
+          <label class="field"><span>종목코드 (code)</span><input id="ipoCode" type="text" placeholder="예: 0158J0" maxlength="12" autocomplete="off" autocapitalize="characters"></label>
+          <label class="field"><span>종목명 (name)</span><input id="ipoName" type="text" placeholder="예: 제논" maxlength="40" autocomplete="off"></label>
+          <label class="field"><span>예산 (원 · 하드캡 1,000,000원)</span><input id="ipoBudget" type="text" inputmode="numeric" value="200000" placeholder="200000"></label>
+          <label class="field"><span>익절 % (tp_pct)</span><input id="ipoTp" type="number" step="0.1" min="0" value="3.0" placeholder="3.0"></label>
+          <label class="field"><span>손절 % (sl_pct)</span><input id="ipoSl" type="number" step="0.1" min="0" value="3.0" placeholder="3.0"></label>
+          <label class="field"><span>감시 시작 (watch_start)</span><input id="ipoWatchStart" type="time" step="1" value="09:00:00"></label>
+          <label class="field"><span>감시 종료 (watch_end)</span><input id="ipoWatchEnd" type="time" step="1" value="09:15:00"></label>
+          <label class="field"><span>강제 청산 (force_exit_time)</span><input id="ipoForceExit" type="time" step="1" value="09:20:00"></label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn gray" id="btnIpoLoad" style="flex:1 1 0">불러오기</button>
+          <button type="button" class="btn primary" id="btnIpoSave" style="flex:1 1 0">저장</button>
+        </div>
+        <p class="ipo-status" id="ipoStatus" role="status">불러오기를 누르면 config.example.json 최신값을 가져옵니다.</p>
       </div>
       <div class="card">
         <h3>엔진 실행 현황</h3>
@@ -2388,6 +2413,192 @@
     toast("GitHub PAT가 저장되었습니다.");
   });
 
+  // ── 공모주 초단타(ipo-scalp) 설정 — 키움 국내 보드 전용 카드 ─────────────
+  // at6dole3-cmyk/ipo-scalp(비공개) main 브랜치의 config.example.json 을 위 GitHub PAT 로
+  // 읽고(GET) 병합 저장(PUT)한다. 아래 8개 필드만 바꾸고 나머지 키는 그대로 보존한다.
+  var IPO_SCALP_REPO = "at6dole3-cmyk/ipo-scalp";
+  var IPO_SCALP_PATH = "config.example.json";
+  var IPO_SCALP_HARDCAP = 1000000;   // 예산 하드캡 — 넘으면 저장 차단
+  var ipoScalpState = { sha: null, attempted: false, busy: false };
+  var ipoCardEl = document.getElementById("ipoScalpCard");
+  var ipoEnabled = !!(ipoCardEl && ipoCardEl.getAttribute("data-app") === "kiwoom-kr-magic-split");
+  if (ipoCardEl && !ipoEnabled) ipoCardEl.hidden = true;
+
+  function ipoEl(id) { return document.getElementById(id); }
+  function ipoStatus(msg, kind) {
+    var el = ipoEl("ipoStatus");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "ipo-status" + (kind ? " " + kind : "");
+  }
+  function ipoNormTime(v) {
+    var s = String(v == null ? "" : v).trim();
+    var m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(s);
+    if (!m) return "";
+    return (m[1].length < 2 ? "0" + m[1] : m[1]) + ":" + m[2] + ":" + (m[3] || "00");
+  }
+  function ipoTsec(v) {
+    var p = String(v || "").split(":");
+    return (Number(p[0]) || 0) * 3600 + (Number(p[1]) || 0) * 60 + (Number(p[2]) || 0);
+  }
+  function ipoB64ToUtf8(b64) {
+    var bin = atob(String(b64 || "").replace(/\s+/g, ""));
+    if (typeof TextDecoder !== "undefined") {
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+    return decodeURIComponent(escape(bin));
+  }
+  function ipoUtf8ToB64(text) { return btoa(unescape(encodeURIComponent(text))); }
+  function ipoApplyConfig(cfg) {
+    if (!cfg || typeof cfg !== "object") return;
+    ipoEl("ipoCode").value = cfg.code != null ? String(cfg.code) : "";
+    ipoEl("ipoName").value = cfg.name != null ? String(cfg.name) : "";
+    ipoEl("ipoBudget").value = cfg.budget_krw != null ? fComma(cfg.budget_krw) : "200000";
+    ipoEl("ipoTp").value = cfg.tp_pct != null ? cfg.tp_pct : "3.0";
+    ipoEl("ipoSl").value = cfg.sl_pct != null ? cfg.sl_pct : "3.0";
+    ipoEl("ipoWatchStart").value = ipoNormTime(cfg.watch_start) || "09:00:00";
+    ipoEl("ipoWatchEnd").value = ipoNormTime(cfg.watch_end) || "09:15:00";
+    ipoEl("ipoForceExit").value = ipoNormTime(cfg.force_exit_time) || "09:20:00";
+  }
+  function ipoNoteFromConfig(cfg) {
+    var mx = Number(cfg && cfg.max_budget_krw);
+    var bg = Number(cfg && cfg.budget_krw);
+    if (mx > 0 && bg > mx) {
+      return "참고: 예산(" + fComma(bg) + "원)이 max_budget_krw(" + fComma(mx) + "원)보다 커서 엔진은 " + fComma(mx) + "원까지만 주문합니다.";
+    }
+    return "";
+  }
+  async function ipoFetchLatest(pat) {
+    var url = "https://api.github.com/repos/" + IPO_SCALP_REPO + "/contents/" + IPO_SCALP_PATH + "?t=" + Date.now();
+    var g = await fetch(url, {
+      headers: { Authorization: "Bearer " + pat, Accept: "application/vnd.github+json" },
+      cache: "no-store"
+    });
+    if (g.status === 404) throw new Error("HTTP 404 — ipo-scalp 저장소·config.example.json 또는 토큰의 Contents 읽기 권한을 확인해 주세요.");
+    if (g.status === 401) throw new Error("HTTP 401 — GitHub PAT가 만료됐거나 잘못됐습니다.");
+    if (g.status === 403) throw new Error("HTTP 403 — 토큰 권한/호출 한도를 확인해 주세요.");
+    if (!g.ok) throw new Error("HTTP " + g.status);
+    var meta = await g.json();
+    var cfg = JSON.parse(ipoB64ToUtf8(meta.content || ""));
+    return { cfg: cfg, sha: meta.sha || null };
+  }
+  async function ipoLoad(quiet) {
+    if (!ipoEnabled || ipoScalpState.busy) return false;
+    var pat = localStorage.getItem(LS_PAT) || "";
+    if (!pat) {
+      if (!quiet) {
+        ipoStatus("GitHub PAT가 없습니다. 위 'GitHub 직접 저장 연결 (선택)'에서 PAT를 입력·저장한 뒤 다시 시도해 주세요.", "err");
+        toast("GitHub PAT를 먼저 입력해 주세요.");
+      }
+      return false;
+    }
+    ipoScalpState.busy = true;
+    if (!quiet) ipoStatus("불러오는 중…");
+    try {
+      var r = await ipoFetchLatest(pat);
+      ipoScalpState.sha = r.sha;
+      ipoApplyConfig(r.cfg);
+      var note = ipoNoteFromConfig(r.cfg);
+      ipoStatus("불러오기 완료 — " + IPO_SCALP_REPO + "/" + IPO_SCALP_PATH + " (" + new Date().toLocaleTimeString("ko-KR", { hour12: false }) + ")" + (note ? "\n" + note : ""), "ok");
+      if (!quiet) toast("공모주 초단타 설정을 불러왔습니다.");
+      return true;
+    } catch (e) {
+      ipoStatus("불러오기 실패 — " + ((e && e.message) || "통신 오류"), "err");
+      if (!quiet) toast("공모주 초단타 설정 불러오기 실패");
+      return false;
+    } finally {
+      ipoScalpState.busy = false;
+    }
+  }
+  function ipoAutoLoadOnce() {
+    if (!ipoEnabled || ipoScalpState.attempted) return;
+    ipoScalpState.attempted = true;
+    if (localStorage.getItem(LS_PAT)) ipoLoad(true);
+  }
+  async function ipoSave() {
+    if (!ipoEnabled || ipoScalpState.busy) return;
+    var pat = localStorage.getItem(LS_PAT) || "";
+    if (!pat) {
+      ipoStatus("GitHub PAT가 없습니다. 위 'GitHub 직접 저장 연결 (선택)'에서 PAT를 입력·저장한 뒤 다시 시도해 주세요.", "err");
+      toast("GitHub PAT를 먼저 입력해 주세요.");
+      return;
+    }
+    var code = (ipoEl("ipoCode").value || "").trim().toUpperCase();
+    var name = (ipoEl("ipoName").value || "").trim();
+    var budget = Math.round(pNum(ipoEl("ipoBudget").value));
+    var tp = Number(ipoEl("ipoTp").value);
+    var sl = Number(ipoEl("ipoSl").value);
+    var ws = ipoNormTime(ipoEl("ipoWatchStart").value);
+    var we = ipoNormTime(ipoEl("ipoWatchEnd").value);
+    var fx = ipoNormTime(ipoEl("ipoForceExit").value);
+
+    if (!/^[0-9A-Z]{6}$/.test(code)) { ipoStatus("저장 차단 — 종목코드(code)는 영문·숫자 6자리여야 합니다. (예: 0158J0)", "err"); toast("종목코드를 확인해 주세요."); return; }
+    if (!name) { ipoStatus("저장 차단 — 종목명(name)을 입력해 주세요.", "err"); toast("종목명을 입력해 주세요."); return; }
+    if (!(budget > 0)) { ipoStatus("저장 차단 — 예산(budget_krw)은 1원 이상이어야 합니다.", "err"); toast("예산을 확인해 주세요."); return; }
+    if (budget > IPO_SCALP_HARDCAP) {
+      ipoStatus("저장 차단 — 예산 " + fComma(budget) + "원은 하드캡 " + fComma(IPO_SCALP_HARDCAP) + "원을 넘을 수 없습니다. " + fComma(IPO_SCALP_HARDCAP) + "원 이하로 낮춰 주세요.", "err");
+      toast("예산 하드캡(1,000,000원) 초과 — 저장 차단");
+      return;
+    }
+    if (!(tp > 0)) { ipoStatus("저장 차단 — 익절 %(tp_pct)는 0보다 커야 합니다.", "err"); toast("익절 %를 확인해 주세요."); return; }
+    if (!(sl > 0)) { ipoStatus("저장 차단 — 손절 %(sl_pct)는 0보다 커야 합니다.", "err"); toast("손절 %를 확인해 주세요."); return; }
+    if (!ws || !we || !fx) { ipoStatus("저장 차단 — 감시 시작·종료·강제 청산 시간(HH:MM:SS)을 모두 입력해 주세요.", "err"); toast("시간을 확인해 주세요."); return; }
+    if (ipoTsec(ws) >= ipoTsec(we)) { ipoStatus("저장 차단 — 감시 시작(" + ws + ")은 감시 종료(" + we + ")보다 이전이어야 합니다.", "err"); toast("감시 시간을 확인해 주세요."); return; }
+    if (ipoTsec(fx) <= ipoTsec(ws)) { ipoStatus("저장 차단 — 강제 청산(" + fx + ")은 감시 시작(" + ws + ") 이후여야 합니다.", "err"); toast("강제 청산 시간을 확인해 주세요."); return; }
+
+    ipoScalpState.busy = true;
+    ipoStatus("저장 중… (최신 파일을 읽어 병합)");
+    try {
+      var latest = await ipoFetchLatest(pat);
+      var merged = {};
+      Object.keys(latest.cfg || {}).forEach(function (k) { merged[k] = latest.cfg[k]; });
+      merged.code = code;
+      merged.name = name;
+      merged.budget_krw = budget;
+      merged.tp_pct = Math.round(tp * 100) / 100;
+      merged.sl_pct = Math.round(sl * 100) / 100;
+      merged.watch_start = ws;
+      merged.watch_end = we;
+      merged.force_exit_time = fx;
+      var body = ipoUtf8ToB64(JSON.stringify(merged, null, 2) + "\n");
+      var p = await fetch("https://api.github.com/repos/" + IPO_SCALP_REPO + "/contents/" + IPO_SCALP_PATH, {
+        method: "PUT",
+        headers: { Authorization: "Bearer " + pat, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "chore(config): 공모주 초단타 설정 변경 (키움 국내 대시보드)", content: body, sha: latest.sha })
+      });
+      if (!p.ok) {
+        var errMsg = "";
+        try { var ej = await p.json(); errMsg = (ej && ej.message) || ""; } catch (e2) {}
+        if (p.status === 409) errMsg = "저장소가 그사이 바뀌었습니다(409). '불러오기' 후 다시 저장해 주세요.";
+        ipoStatus("저장 실패 — HTTP " + p.status + (errMsg ? " · " + errMsg : ""), "err");
+        toast("공모주 초단타 설정 저장 실패");
+        return;
+      }
+      var pj = null;
+      try { pj = await p.json(); } catch (e3) {}
+      ipoScalpState.sha = (pj && pj.content && pj.content.sha) || null;
+      ipoApplyConfig(merged);
+      var note = ipoNoteFromConfig(merged);
+      ipoStatus("저장 완료 — " + IPO_SCALP_REPO + "/" + IPO_SCALP_PATH + " main (" + new Date().toLocaleTimeString("ko-KR", { hour12: false }) + ")" + (note ? "\n" + note : ""), "ok");
+      toast("공모주 초단타 설정을 저장했습니다.");
+    } catch (e) {
+      ipoStatus("저장 실패 — " + ((e && e.message) || "통신 오류"), "err");
+      toast("공모주 초단타 설정 저장 실패");
+    } finally {
+      ipoScalpState.busy = false;
+    }
+  }
+  if (ipoEnabled) {
+    ipoEl("btnIpoLoad").addEventListener("click", function () { ipoLoad(false); });
+    ipoEl("btnIpoSave").addEventListener("click", ipoSave);
+    ipoEl("ipoBudget").addEventListener("blur", function () {
+      var v = Math.round(pNum(this.value));
+      if (v > 0) this.value = fComma(v);
+    });
+  }
+
   // 총 평가 손익 표시 토글 — 이 기기에만 저장(localStorage). 기본은 꺼짐(빈칸).
   var showPnlToggle = document.getElementById("fShowTotalPnl");
   if (showPnlToggle) {
@@ -2442,6 +2653,7 @@
     document.querySelectorAll(".view").forEach(function (el) { el.classList.toggle("active", el.id === "view-" + v); });
     document.querySelectorAll(".nav-btn").forEach(function (btn) { btn.classList.toggle("active", btn.dataset.view === v); });
     renderAll();
+    if (v === "more") ipoAutoLoadOnce();
   }
   document.querySelectorAll(".nav-btn").forEach(function (b) { b.addEventListener("click", function () { switchView(b.dataset.view); }); });
   (function () {
