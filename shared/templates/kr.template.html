@@ -182,6 +182,8 @@
   .ipo-status.ok { color: var(--green); font-weight: 700; }
   .ipo-status.err { color: var(--red); font-weight: 700; }
   .ipo-status[hidden] { display: none; }
+  .ipo-note { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--brand-soft, #eff6ff); border: 1px solid var(--brand-line, #bfdbfe); color: var(--brand-dark, #1d4ed8); font-size: 11.5px; line-height: 1.5; font-weight: 600; word-break: keep-all; }
+  .ipo-note[hidden] { display: none; }
 
   /* ── 매매폭 방식(고정값 / Adaptive) — 종목 설정 모달 ── */
   .cfg-mode-band {
@@ -1010,6 +1012,12 @@
         <h3>공모주 초단타 설정 <span class="ipo-tag">ipo-scalp</span></h3>
         <p class="toggle-note" style="margin:0 0 10px">저장하면 GitHub <b>at6dole3-cmyk/ipo-scalp</b> 저장소의 <b>config.example.json</b> 에 반영됩니다. 나머지 항목은 그대로 두고 아래 값만 바꿉니다.</p>
         <div class="form-grid">
+          <label class="field"><span>증권사 (broker)</span>
+            <select id="ipoBroker" autocomplete="off">
+              <option value="kiwoom_kr">키움 국내 (kiwoom_kr)</option>
+              <option value="kis_kr">한투 국내 (kis_kr)</option>
+            </select>
+          </label>
           <label class="field"><span>종목코드 (code)</span><input id="ipoCode" type="text" placeholder="예: 0158J0" maxlength="12" autocomplete="off" autocapitalize="characters"></label>
           <label class="field"><span>종목명 (name)</span><input id="ipoName" type="text" placeholder="예: 제논" maxlength="40" autocomplete="off"></label>
           <label class="field"><span>예산 (원 · 하드캡 1,000,000원)</span><input id="ipoBudget" type="text" inputmode="numeric" value="200000" placeholder="200000"></label>
@@ -1019,6 +1027,7 @@
           <label class="field"><span>감시 종료 (watch_end)</span><input id="ipoWatchEnd" type="time" step="1" value="09:15:00"></label>
           <label class="field"><span>강제 청산 (force_exit_time)</span><input id="ipoForceExit" type="time" step="1" value="09:20:00"></label>
         </div>
+        <p class="ipo-note" id="ipoBrokerNote" hidden>한투 국내는 키움 파킹 459580과 분리 — 자동 파킹 매도 꺼짐 권장</p>
         <div class="btn-row">
           <button type="button" class="btn gray" id="btnIpoLoad" style="flex:1 1 0">불러오기</button>
           <button type="button" class="btn primary" id="btnIpoSave" style="flex:1 1 0">저장</button>
@@ -2415,7 +2424,8 @@
 
   // ── 공모주 초단타(ipo-scalp) 설정 — 키움 국내 보드 전용 카드 ─────────────
   // at6dole3-cmyk/ipo-scalp(비공개) main 브랜치의 config.example.json 을 위 GitHub PAT 로
-  // 읽고(GET) 병합 저장(PUT)한다. 아래 8개 필드만 바꾸고 나머지 키는 그대로 보존한다.
+  // 읽고(GET) 병합 저장(PUT)한다. 증권사(broker) 포함 아래 9개 필드만 바꾸고 나머지 키는 그대로 보존한다.
+  // broker: kiwoom_kr = 키움 국내 / kis_kr = 한투 국내 (run_auto_loop.bat 이 이 값으로 자동 전환 · v1.7.1)
   var IPO_SCALP_REPO = "at6dole3-cmyk/ipo-scalp";
   var IPO_SCALP_PATH = "config.example.json";
   var IPO_SCALP_HARDCAP = 1000000;   // 예산 하드캡 — 넘으면 저장 차단
@@ -2441,6 +2451,15 @@
     var p = String(v || "").split(":");
     return (Number(p[0]) || 0) * 3600 + (Number(p[1]) || 0) * 60 + (Number(p[2]) || 0);
   }
+  function ipoNormBroker(v) {
+    var s = String(v == null ? "" : v).trim().toLowerCase();
+    return (s === "kis" || s === "kis_kr") ? "kis_kr" : "kiwoom_kr";
+  }
+  function ipoToggleBrokerNote() {
+    var sel = ipoEl("ipoBroker");
+    var noteEl = ipoEl("ipoBrokerNote");
+    if (sel && noteEl) noteEl.hidden = sel.value !== "kis_kr";
+  }
   function ipoB64ToUtf8(b64) {
     var bin = atob(String(b64 || "").replace(/\s+/g, ""));
     if (typeof TextDecoder !== "undefined") {
@@ -2453,6 +2472,9 @@
   function ipoUtf8ToB64(text) { return btoa(unescape(encodeURIComponent(text))); }
   function ipoApplyConfig(cfg) {
     if (!cfg || typeof cfg !== "object") return;
+    var brokerEl = ipoEl("ipoBroker");
+    if (brokerEl) brokerEl.value = ipoNormBroker(cfg.broker);
+    ipoToggleBrokerNote();
     ipoEl("ipoCode").value = cfg.code != null ? String(cfg.code) : "";
     ipoEl("ipoName").value = cfg.name != null ? String(cfg.name) : "";
     ipoEl("ipoBudget").value = cfg.budget_krw != null ? fComma(cfg.budget_krw) : "200000";
@@ -2463,12 +2485,18 @@
     ipoEl("ipoForceExit").value = ipoNormTime(cfg.force_exit_time) || "09:20:00";
   }
   function ipoNoteFromConfig(cfg) {
+    var parts = [];
     var mx = Number(cfg && cfg.max_budget_krw);
     var bg = Number(cfg && cfg.budget_krw);
     if (mx > 0 && bg > mx) {
-      return "참고: 예산(" + fComma(bg) + "원)이 max_budget_krw(" + fComma(mx) + "원)보다 커서 엔진은 " + fComma(mx) + "원까지만 주문합니다.";
+      parts.push("참고: 예산(" + fComma(bg) + "원)이 max_budget_krw(" + fComma(mx) + "원)보다 커서 엔진은 " + fComma(mx) + "원까지만 주문합니다.");
     }
-    return "";
+    if (ipoNormBroker(cfg && cfg.broker) === "kis_kr") {
+      parts.push("증권사: 한투 국내 (kis_kr) — 키움 파킹 459580과 분리, 자동 파킹 매도 꺼짐 권장.");
+    } else {
+      parts.push("증권사: 키움 국내 (kiwoom_kr)");
+    }
+    return parts.join("\n");
   }
   async function ipoFetchLatest(pat) {
     var url = "https://api.github.com/repos/" + IPO_SCALP_REPO + "/contents/" + IPO_SCALP_PATH + "?t=" + Date.now();
@@ -2527,6 +2555,7 @@
     }
     var code = (ipoEl("ipoCode").value || "").trim().toUpperCase();
     var name = (ipoEl("ipoName").value || "").trim();
+    var broker = ipoNormBroker(ipoEl("ipoBroker") ? ipoEl("ipoBroker").value : "kiwoom_kr");
     var budget = Math.round(pNum(ipoEl("ipoBudget").value));
     var tp = Number(ipoEl("ipoTp").value);
     var sl = Number(ipoEl("ipoSl").value);
@@ -2556,6 +2585,7 @@
       Object.keys(latest.cfg || {}).forEach(function (k) { merged[k] = latest.cfg[k]; });
       merged.code = code;
       merged.name = name;
+      merged.broker = broker;
       merged.budget_krw = budget;
       merged.tp_pct = Math.round(tp * 100) / 100;
       merged.sl_pct = Math.round(sl * 100) / 100;
@@ -2593,6 +2623,7 @@
   if (ipoEnabled) {
     ipoEl("btnIpoLoad").addEventListener("click", function () { ipoLoad(false); });
     ipoEl("btnIpoSave").addEventListener("click", ipoSave);
+    if (ipoEl("ipoBroker")) ipoEl("ipoBroker").addEventListener("change", ipoToggleBrokerNote);
     ipoEl("ipoBudget").addEventListener("blur", function () {
       var v = Math.round(pNum(this.value));
       if (v > 0) this.value = fComma(v);
