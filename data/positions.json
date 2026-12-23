@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T13:43:00+09:00",
+  "updated_at": "2026-12-23T13:44:37+09:00",
   "account_masked": "",
   "mode": {
     "env": "REAL",
@@ -17,8 +17,8 @@
   "parking_qty": 5,
   "totals": {
     "cost_krw": 41691757.0,
-    "value_krw": 34308896.0,
-    "pnl_krw": -7382860.0,
+    "value_krw": 34309429.0,
+    "pnl_krw": -7382327.0,
     "return_pct": -17.71,
     "realized_pnl_krw": 49764.0,
     "filled_count": 30.0,
@@ -31,8 +31,8 @@
       "price": 80760.0,
       "prev_close": 80160.0,
       "change_pct": 0.75,
-      "ma20": 80846.5,
-      "rsi14": 37.86,
+      "ma20": 80846.25,
+      "rsi14": 37.85,
       "atr_pct": 4.14,
       "tick": 5.0,
       "first_base_price": 113960.0,
@@ -300,7 +300,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-23T13:42:55+09:00",
+      "last_run_at": "2026-12-23T13:44:30+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -584,7 +584,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-23T13:42:55+09:00",
+      "last_run_at": "2026-12-23T13:44:30+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -596,9 +596,9 @@
     "0231Y0": {
       "symbol": "0231Y0",
       "name": "신영스팩12호",
-      "price": 1884.0,
+      "price": 1885.0,
       "prev_close": 1883.0,
-      "change_pct": 0.05,
+      "change_pct": 0.11,
       "ma20": 0.0,
       "rsi14": 0.0,
       "atr_pct": 0.0,
@@ -613,7 +613,7 @@
           "qty": 534,
           "cost_krw": 999114.0,
           "target_price": 1960.0,
-          "net_pct": 0.46,
+          "net_pct": 0.52,
           "opened_at": "2026-12-04T09:30:00+09:00",
           "order_id": "sync-kiwoom-1",
           "source": "kiwoom-app-sync",
@@ -738,7 +738,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-23T13:42:55+09:00",
+      "last_run_at": "2026-12-23T13:44:30+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -775,7 +775,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-23T13:42:55+09:00",
+      "last_run_at": "2026-12-23T13:44:30+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -791,9 +791,9 @@
       "name": "신영스팩12호",
       "qty": 534,
       "avg_price": 1871.0,
-      "price": 1884.0,
-      "value": 1003754.0,
-      "pnl": 4640.0,
+      "price": 1885.0,
+      "value": 1004287.0,
+      "pnl": 5173.0,
       "currency": "KRW"
     },
     {
@@ -801,9 +801,9 @@
       "name": "KODEX 200",
       "qty": 156,
       "avg_price": 87004.0,
-      "price": 80745.0,
-      "value": 12592310.0,
-      "pnl": -980461.0,
+      "price": 80755.0,
+      "value": 12593870.0,
+      "pnl": -978901.0,
       "currency": "KRW"
     },
     {
@@ -821,9 +821,9 @@
       "name": "TIGER 배당커버드콜액티브",
       "qty": 1079,
       "avg_price": 16044.0,
-      "price": 14205.0,
-      "value": 15322315.0,
-      "pnl": -1990136.0,
+      "price": 14210.0,
+      "value": 15327710.0,
+      "pnl": -1984741.0,
       "currency": "KRW"
     }
   ],
